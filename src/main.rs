@@ -129,7 +129,7 @@ fn run_app<B: ratatui::backend::Backend>(
             let selected_index = app.state.selected().unwrap_or(0);
             let total_count = app.process_manager.processes.len();
             let status_text = format!(
-                " [Q] QUIT  [R] REFRESH  [K] KILL  [↑↓] NAVIGATE   |   ITEM: {} / {} ",
+                " [Q] QUIT  [R] REFRESH  [K] KILL  [O] OPEN DIR  [↑↓] NAVIGATE   |   ITEM: {} / {} ",
                 selected_index + 1,
                 total_count
             );
@@ -153,6 +153,7 @@ fn run_app<B: ratatui::backend::Backend>(
                     KeyCode::Char('q') => return Ok(()),
                     KeyCode::Char('r') => app.refresh_processes(),
                     KeyCode::Char('k') => app.kill_selected_process(),
+                    KeyCode::Char('o') => app.open_selected_process_dir(),
                     KeyCode::Down => app.next(),
                     KeyCode::Up => app.previous(),
                     _ => {}

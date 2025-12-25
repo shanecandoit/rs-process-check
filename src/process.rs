@@ -1,4 +1,5 @@
 use sysinfo::{ProcessRefreshKind, RefreshKind, System, ProcessesToUpdate};
+use std::path::PathBuf;
 
 #[derive(Clone)]
 pub struct Process {
@@ -6,6 +7,7 @@ pub struct Process {
     pub pid: u32,
     pub cpu: f32,
     pub memory: u64,
+    pub exe_path: Option<PathBuf>,
 }
 
 pub struct ProcessManager {
@@ -44,6 +46,7 @@ impl ProcessManager {
                 pid: pid.as_u32(),
                 cpu: process.cpu_usage(),
                 memory: process.memory(),
+                exe_path: process.exe().map(|p| p.to_path_buf()),
             })
             .collect();
 

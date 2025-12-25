@@ -80,4 +80,20 @@ impl App {
             }
         }
     }
+
+    pub fn open_selected_process_dir(&mut self) {
+        if let Some(i) = self.state.selected() {
+            if let Some(process) = self.process_manager.processes.get(i) {
+                if let Some(ref path) = process.exe_path {
+                    #[cfg(target_os = "windows")]
+                    {
+                        let _ = std::process::Command::new("explorer.exe")
+                            .arg("/select,")
+                            .arg(path)
+                            .spawn();
+                    }
+                }
+            }
+        }
+    }
 }
